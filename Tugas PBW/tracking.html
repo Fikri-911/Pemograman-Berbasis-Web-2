@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Tracking DO</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <div class="navbar">
+          <div class="logo">SITTA • Tracking Delivery Order</div>
+
+          <a href="index.html">
+            <button class="btn-warning">Dashboard</button>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div id="app" class="container">
+    <p>TRACKING: {{ tracking ? Object.keys(tracking).length : 0 }}</p>
+      <div class="card">
+        <h2>Tambah Delivery Order</h2>
+
+        <div class="grid">
+          <div>
+            <label> Nomor DO </label>
+
+            <input :value="nomorDO" readonly />
+          </div>
+
+          <div>
+            <label> NIM </label>
+
+            <input v-model="form.nim" placeholder="Masukkan NIM" />
+          </div>
+
+          <div>
+            <label> Nama </label>
+
+            <input v-model="form.nama" placeholder="Nama Mahasiswa" />
+          </div>
+
+          <div>
+            <label> Ekspedisi </label>
+
+            <select v-model="form.ekspedisi">
+              <option value="">Pilih</option>
+
+              <option>JNE Regular</option>
+
+              <option>JNE Express</option>
+            </select>
+          </div>
+
+          <div>
+            <label> Paket </label>
+
+            <select v-model="form.paket">
+              <option value="">Pilih Paket</option>
+
+              <option v-for="p in paket" :key="p.kode" :value="p.kode">
+                {{p.kode}} — {{p.nama}}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label> Tanggal Kirim </label>
+
+            <input type="date" v-model="form.tanggalKirim" />
+          </div>
+        </div>
+
+        <div v-if="paketDipilih" class="mt">
+          <h3>Isi Paket</h3>
+
+          <ul>
+            <li v-for="i in paketDipilih.isi" :key="i">{{i}}</li>
+          </ul>
+
+          <p>
+            <strong> Total: </strong>
+
+            Rp {{paketDipilih.harga.toLocaleString()}}
+          </p>
+        </div>
+
+        <div class="actions">
+          <button class="btn-success" @click="tambahDO">Tambah DO</button>
+        </div>
+
+        <p style="color: red">{{pesan}}</p>
+      </div>
+
+      <div class="card">
+        <h2>Cari Tracking</h2>
+
+<input v-model="searchDO" placeholder="Masukkan Nomor DO" />
+
+<div v-if="searchDO && tracking[searchDO]" class="mt">
+  <h3>{{searchDO}}</h3>
+
+  <p>
+    <strong>NIM:</strong>
+    {{tracking[searchDO].nim}}
+  </p>
+
+  <p>
+    <strong>Nama:</strong>
+    {{tracking[searchDO].nama}}
+  </p>
+
+  <p>
+    <strong>Status:</strong>
+    {{tracking[searchDO].status}}
+  </p>
+
+  <p>
+    <strong>Ekspedisi:</strong>
+    {{tracking[searchDO].ekspedisi}}
+  </p>
+
+  <div class="timeline">
+    <div
+      class="timeline-item"
+      v-for="item in tracking[searchDO].perjalanan"
+      :key="item.waktu"
+    >
+      <small>{{item.waktu}}</small>
+      <p>{{item.keterangan}}</p>
+    </div>
+  </div>
+</div>
+
+<p v-else-if="searchDO" style="color:red">
+  Tracking tidak ditemukan
+</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="dataBahanAjar.js"></script>
+    <script src="js/tracking-app.js"></script>
+  </body>
+</html>

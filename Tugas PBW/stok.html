@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Manajemen Stok</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <div class="navbar">
+          <div class="logo">SITTA • Manajemen Stok</div>
+
+          <a href="index.html">
+            <button class="btn-warning">Dashboard</button>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div id="app" class="container">
+      <p>Jumlah data: {{stok.length}}</p>
+
+      <div class="card">
+        <h2>Filter Data</h2>
+
+        <div class="grid">
+          <div>
+            <label>UT Daerah</label>
+
+            <select v-model="filterUpbjj">
+              <option value="">Semua</option>
+
+              <option v-for="u in upbjjList" :key="u" :value="u">{{u}}</option>
+            </select>
+          </div>
+
+          <div v-if="filterUpbjj">
+            <label>Kategori</label>
+
+            <select v-model="filterKategori">
+              <option value="">Semua</option>
+
+              <option v-for="k in kategoriList" :key="k" :value="k">
+                {{k}}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label>Sort</label>
+
+            <select v-model="sortData">
+              <option value="">Default</option>
+
+              <option value="judul">Judul</option>
+
+              <option value="qty">Stok</option>
+
+              <option value="harga">Harga</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <label>
+            <input type="checkbox" v-model="hanyaWarning" />
+
+            Warning Stock
+          </label>
+          <button class="btn-danger" @click="resetFilter">Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tambah Bahan Ajar</h2>
+
+        <div class="grid">
+          <input v-model="form.kode" placeholder="Kode" />
+
+          <input v-model="form.judul" placeholder="Judul" />
+
+          <select v-model="form.kategori">
+            <option value="">Kategori</option>
+
+            <option v-for="k in kategoriList">{{k}}</option>
+          </select>
+
+          <select v-model="form.upbjj">
+            <option value="">UT Daerah</option>
+
+            <option v-for="u in upbjjList">{{u}}</option>
+          </select>
+
+          <input
+            v-model.number="form.harga"
+            type="number"
+            placeholder="Harga"
+          />
+
+          <input v-model.number="form.qty" type="number" placeholder="Qty" />
+
+          <input
+            v-model.number="form.safety"
+            type="number"
+            placeholder="Safety"
+          />
+
+          <input v-model="form.lokasiRak" placeholder="Lokasi Rak" />
+        </div>
+
+        <div class="actions">
+          <button class="btn-success" @click="tambahData">Tambah Data</button>
+        </div>
+
+        <p style="color: red">{{pesan}}</p>
+      </div>
+
+      <div class="card">
+        <h2>Daftar Stok</h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>UPBJJ</th>
+                <th>Rak</th>
+                <th>Harga</th>
+                <th>Qty</th>
+                <th>Safety</th>
+                <th>Status</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr v-for="item in hasilFilter" :key="item.kode">
+                <td>{{item.kode}}</td>
+
+                <td>{{item.judul}}</td>
+
+                <td>{{item.kategori}}</td>
+
+                <td>{{item.upbjj}}</td>
+
+                <td>{{item.lokasiRak}}</td>
+
+                <td>Rp {{item.harga.toLocaleString()}}</td>
+
+                <td>
+                  <input
+                    v-model.number="item.qty"
+                    type="number"
+                    style="width: 90px"
+                  />
+                </td>
+
+                <td>{{item.safety}}</td>
+
+                <td>
+                  <span v-if="item.qty==0" class="badge badge-red">
+                    Kosong
+                  </span>
+
+                  <span
+                    v-else-if="item.qty < item.safety"
+                    class="badge badge-orange"
+                  >
+                    Menipis
+                  </span>
+                  <span v-else class="badge badge-green"> Aman </span>
+                </td>
+                <td v-html="item.catatanHTML"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="dataBahanAjar.js"></script>
+    <script src="js/stok-app.js"></script>
+  </body>
+</html>
